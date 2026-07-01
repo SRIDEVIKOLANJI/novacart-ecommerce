@@ -1,0 +1,8 @@
+const router = require('express').Router();
+const { getProductReviews, createReview } = require('../controllers/reviewController');
+const { protect } = require('../middleware/auth');
+
+router.get('/product/:productId', getProductReviews);
+router.post('/', protect, createReview);
+
+module.exports = router;
